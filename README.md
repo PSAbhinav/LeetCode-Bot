@@ -80,14 +80,42 @@ Below are all major nodes—copy these snippets for each node’s code section.
 
 ---
 
-### 1. Merge Node
+### 1. Schedule Trigger
+
+- **Trigger:** Set to daily (or only on weekends as you prefer)
+
+---
+
+### 2. HTTP Request Node
+
+- **Purpose:** (Optional—if used) To fetch or update something before the sheet nodes. If this gets data, include method and endpoint here.
+- **Method:** GET
+- **URL:** `https://leetcode.com/api/problems/all/`
+
+---
+
+### 3. Get Row(s) in Sheet — LeetCode Problems Database
+
+- **Resource:** Sheet
+- **Sheet Name:** LeetCode Problems Database
+
+---
+
+### 4. Get Row(s) in Sheet — Daily Challenges Sent
+
+- **Resource:** Sheet
+- **Sheet Name:** Daily Challenges Sent
+
+---
+
+### 5. Merge Node
 
 - **Mode:** Append
 - **Number of Inputs:** 2
 
 ---
 
-### 2. JavaScript: Filter and Select Problems
+### 6. JavaScript: Filter and Select Problems
 
 ```
 // Gather all rows from BOTH sheets (problems & log)
@@ -160,7 +188,7 @@ return [{
 
 ---
 
-### 3. JavaScript: Format Discord Message
+### 7. JavaScript: Format Discord Message
 
 ```
 const data = $input.first().json;
@@ -189,10 +217,40 @@ return [{
 }];
 ```
 
+---
+
+### 8. Set Node
+
+- **Mode:** Manual Mapping
+- **Name:** `content`
+- **value:** `{{$json["message"]}}` as expression
+
+- **Mode:** JSON
+- **JSON:** as expression
+```
+{
+"content": "={{$json["message"]}}"
+}
+```
 
 ---
 
-### 4. JavaScript: Split for Sheets
+### 9. HTTP Request (Discord Webhook)
+
+- **Method:** POST 
+- **URL:** your Discord webhook URL
+- **Body:**
+```
+{
+"content": "={{$json["content"]}}"
+}
+```
+
+*(in n8n, just `{{$json["content"]}}` in the field for "content")*
+
+---
+
+### 10. JavaScript: Split for Sheets
 
 ```
 const problems = $json["problems"];
@@ -210,7 +268,7 @@ return problems.map(p => ({
 
 ---
 
-### 5. Append Row in Sheet
+### 11. Append Row in Sheet
 
 - **Mapping:**
   - Date: `{{$json["date"]}}`
